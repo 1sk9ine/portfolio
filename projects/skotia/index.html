@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Weekline — Project Skotia | Sungyo Lee</title>
+  <meta name="description" content="Weekline finds shared availability and tracks project hours. Try the interactive demo with fictional calendars and explore the scheduling algorithm.">
+  <meta name="theme-color" content="#f7f9fc">
+  <link rel="canonical" href="https://sungyolee.com/projects/skotia/">
+  <meta property="og:title" content="Weekline — Project Skotia | Sungyo Lee">
+  <meta property="og:description" content="Weekline finds shared availability and tracks project hours. Try the interactive demo with fictional calendars and explore the scheduling algorithm.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sungyolee.com/projects/skotia/">
+  <link rel="icon" href="../../s9-logo.png" type="image/png">
+  <link rel="stylesheet" href="../../styles.css?v=a136f5ad3c1f">
+  <link rel="stylesheet" href="../gean/gean.css">
+  <link rel="stylesheet" href="skotia.css">
+  <script src="engine.js" defer></script>
+  <script src="skotia.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="Sungyo Lee, home"><img class="brand-mark" src="../../s9-logo.png" alt="" width="42" height="36"><span>Sungyo Lee</span></a>
+      <nav aria-label="Main navigation"><a aria-current="location" href="../../#projects">Projects</a><a href="../../#experience">Experience</a><a href="../../#about">Education</a></nav>
+      <a class="header-resume" href="../../RESUME_1224.pdf" target="_blank" rel="noopener">Resume <span aria-hidden="true">↗︎</span><span class="sr-only"> (PDF, opens in a new tab)</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <div class="container">
+      <a class="back text-link" href="../../#weekline">← &nbsp; All projects</a>
+      <section class="lead" aria-labelledby="title">
+        <div>
+          <p class="eyebrow gean-label">Project Skotia &nbsp; / &nbsp; December 2026</p>
+          <h1 id="title">Weekline</h1>
+          <p class="tagline">Team scheduling and work logs</p>
+          <p class="intro">Our three-person computer architecture team needed a way to find an hour together. I turned my personal timetable into a shared planner where each person chooses which hours to show and records the work they finish.</p>
+          <div class="actions">
+            <a class="button button-dark" href="demo.html">Try the demo <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="https://github.com/1sk9ine/portfolio/tree/project-skotia/projects/skotia">Demo source <span aria-hidden="true">↗︎</span></a>
+          </div>
+          <p class="requirements">v1.0.0 · Sample data · No sign-in &nbsp; <a href="demo.html" download="Weekline-Demo.html">Download HTML ↓</a></p>
+        </div>
+        <figure class="preview">
+          <div class="app">
+            <div class="app-header"><strong class="wordmark"><i aria-hidden="true"></i>Weekline</strong><span>Sample workspace</span></div>
+            <div class="modes" role="group" aria-label="Weekline preview">
+              <button type="button" aria-pressed="true" aria-controls="schedule">Schedule</button>
+              <button type="button" aria-pressed="false" aria-controls="work">Work log</button>
+              <button type="button" aria-pressed="false" aria-controls="progress">Progress</button>
+            </div>
+            <div class="screen" id="schedule">
+              <div class="contact-row">Monday, March 15 <small>Central time</small></div>
+              <div class="timegrid">
+                <b></b><small>9 AM</small><small>10 AM</small><small>11 AM</small>
+                <b>Alex</b><span>Free</span><span class="busy">Busy</span><span>Free</span>
+                <b>Jamie</b><span>Free</span><span>Free</span><span>Free</span>
+                <b>Riley</b><span>Free</span><span>Free</span><span>Free</span>
+                <b>All three</b><span class="match">9–10</span><span class="none" aria-label="Unavailable">—</span><span class="match">11–12</span>
+              </div>
+            </div>
+            <div class="screen" id="work" hidden>
+              <div class="contact-row">Monday, March 15 <small>4.5 hours</small></div>
+              <div class="workrow"><b>Alex</b><span>Forwarding logic</span><strong>2h</strong></div>
+              <div class="workrow"><b>Jamie</b><span>Load-use hazard test</span><strong>1.5h</strong></div>
+              <div class="workrow"><b>Riley</b><span>Pipeline dependencies</span><strong>1h</strong></div>
+            </div>
+            <div class="screen" id="progress" hidden>
+              <div class="contact-row">March 15–21 <small>12 hours</small></div>
+              <div class="workrow"><b>Alex</b><div class="track"><i style="width:33.333%"></i></div><strong>4h</strong></div>
+              <div class="workrow"><b>Jamie</b><div class="track"><i style="width:29.167%"></i></div><strong>3.5h</strong></div>
+              <div class="workrow"><b>Riley</b><div class="track"><i style="width:37.5%"></i></div><strong>4.5h</strong></div>
+            </div>
+            <div class="app-info"><span id="channel">Two one-hour openings</span><span>v1.0.0</span></div>
+          </div>
+          <figcaption>Switch tabs to explore a fictional week in the planner.</figcaption>
+        </figure>
+      </section>
+      <dl class="specs">
+        <div><dt>Interface</dt><dd>JavaScript · HTML · CSS</dd></div>
+        <div><dt>Team API</dt><dd>Cloudflare Workers</dd></div>
+        <div><dt>Team storage</dt><dd>Durable Objects · SQLite</dd></div>
+        <div><dt>Verification</dt><dd>8 automated checks passed</dd></div>
+      </dl>
+      <div class="study">
+        <nav class="contents" aria-label="Project sections">
+          <a href="#design">01 &nbsp; System design</a>
+          <a href="#availability">02 &nbsp; Finding a time</a>
+          <a href="#tests">03 &nbsp; Verification</a>
+          <a href="#try">04 &nbsp; Try Weekline</a>
+        </nav>
+        <div class="chapters">
+          <section id="design">
+            <p class="eyebrow">01 &nbsp; / &nbsp; System design</p>
+            <h2>What leaves a personal calendar?</h2>
+            <p>My original Weekline file held my class schedule, notes and job applications. My teammates only needed to know when I could meet. I built an importer that reads the file in the browser and lets me select individual blocks. By default, each selected block goes to the team as a date, start time and duration marked busy. I can also explicitly share a title or mark a window available.</p>
+            <figure class="path"><div class="nodes">
+              <div><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="6" width="28" height="25" rx="3"/><path d="M4 13h28M11 3v7m14-7v7M10 19h6m4 0h6m-16 6h6"/></svg><strong>Personal file</strong><span>Read locally</span></div>
+              <div><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 6h28L21 19v9l-6 3V19z"/></svg><strong>Browser</strong><span>Selected blocks</span></div>
+              <div><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="5" y="5" width="26" height="26" rx="4"/><path d="m10 18 5 5 11-11"/></svg><strong>Worker</strong><span>Validate edits</span></div>
+              <div><svg viewBox="0 0 36 36" aria-hidden="true"><ellipse cx="18" cy="8" rx="12" ry="5"/><path d="M6 8v20c0 7 24 7 24 0V8M6 18c0 7 24 7 24 0"/></svg><strong>SQLite</strong><span>Shared records</span></div>
+            </div><figcaption>Import flow in the deployed team edition. The public demo uses only in-memory sample records.</figcaption></figure>
+            <h3>When two people edit the same meeting</h3>
+            <p>The team edition keeps a revision number on each entry. If one person changes a meeting while another has the old version open, the server rejects the stale edit. The second person can reopen the entry and review the new time. Moving a meeting resets the responses so an earlier acceptance cannot confirm a different time.</p>
+          </section>
+          <section id="availability">
+            <p class="eyebrow">02 &nbsp; / &nbsp; Finding a time</p>
+            <h2>Three free mornings, one conflict</h2>
+            <p>All three sample calendars show availability from 9 AM to noon. Alex adds a busy block from 10 to 11. A one-hour meeting fits on either side of that block. What happens if the review needs 90 minutes?</p>
+            <div class="experiment">
+              <div class="experiment-title"><strong>Monday morning</strong><span>9 AM – noon · Central time</span></div>
+              <div class="switch" role="group" aria-label="Meeting duration">
+                <button type="button" data-length="30" aria-pressed="false">30 min</button>
+                <button type="button" data-length="60" aria-pressed="true">60 min</button>
+                <button type="button" data-length="90" aria-pressed="false">90 min</button>
+              </div>
+              <label class="exception"><input type="checkbox" checked id="busy"> Alex is busy from 10 to 11 AM</label>
+              <div class="scale" aria-hidden="true"><span>9 AM</span><span>10 AM</span><span>11 AM</span><span>Noon</span></div>
+              <div id="slots" aria-hidden="true"></div>
+              <div aria-live="polite"><strong id="count">2 possible starts</strong><div id="choices">9:00 AM · 11:00 AM</div></div>
+            </div>
+            <p>I split each day at the start and end of every block. For each interval, a conflict takes priority over availability. Unreported time stays unknown. Weekline joins adjacent intervals when everyone is free, then checks which starts fit the entire meeting in 15-minute steps.</p>
+          </section>
+          <section id="tests">
+            <p class="eyebrow">03 &nbsp; / &nbsp; Verification</p>
+            <h2>Testing across calendars and dates</h2>
+            <dl class="observations">
+              <div><dt>Scheduling</dt><dd>Five automated tests cover missing availability, busy overrides, meeting responses, adjacent time blocks and week boundaries.</dd></div>
+              <div><dt>Reporting</dt><dd>Three automated tests cover partial weeks, member filters, calendar years and leap day. Reports sum minutes before converting them to hours.</dd></div>
+              <div><dt>Team sessions</dt><dd>In a local test, three independent browser sessions posted availability. One proposed a meeting and the other two accepted. The meeting then appeared as confirmed.</dd></div>
+              <div><dt>Import privacy</dt><dd>I inspected a test upload with a private event title, a note and a sample application. The busy-only request contained the selected time fields and no personal text.</dd></div>
+            </dl>
+            <a class="source" href="https://github.com/1sk9ine/portfolio/blob/project-skotia/projects/skotia/tests.mjs">View the automated checks ↗︎</a>
+          </section>
+          <section id="try">
+            <p class="eyebrow">04 &nbsp; / &nbsp; Try Weekline</p>
+            <h2>Run a sample week</h2>
+            <ol class="steps">
+              <li>Open the demo and select <strong>Find time</strong>. Choose Monday at 9 AM and save the proposed meeting.</li>
+              <li>Use the profile button to switch to Jamie, open the new meeting and accept. Repeat as Riley to confirm it.</li>
+              <li>Open <strong>Work log</strong> and add 60 minutes of verification. In <strong>Progress</strong>, the weekly total goes from 12 to 13 hours. Meeting invitations alone add no hours.</li>
+            </ol>
+            <p>The demo runs offline in a single browser tab. Reload or choose <strong>Reset demo</strong> to restore the example. The private workspace stays separate.</p>
+            <div class="actions finish">
+              <a class="button button-dark" href="demo.html">Open Weekline <span aria-hidden="true">→</span></a>
+              <a class="source" href="demo.html" download="Weekline-Demo.html">Download the offline demo ↓</a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="container site-footer"><span>© 2026 Sungyo Lee</span><a href="../../#projects">All projects</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
